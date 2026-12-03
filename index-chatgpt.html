@@ -68,8 +68,8 @@
 <body>
 
   <div class="top">
-    <div class="eyebrow">Daily ChatGPT Buzz Radar</div>
-    <h1>오늘, 챗GPT에 대해<br/>가장 많이 찾아본 이슈</h1>
+    <div class="eyebrow">Recent ChatGPT Buzz Radar</div>
+    <h1>최근, 챗GPT에 대해<br/>가장 많이 찾아본 이슈</h1>
     <p class="sub" id="dateLabel">인스타 캐러셀용</p>
   </div>
 
@@ -97,13 +97,14 @@
 // 2026.11.30 - 공식발표/장애/논란·사건 3카테고리 모두 재검색했으나 오늘자 신규 보도 없음('최근 이슈' 유지). GPT-6.2 과금 버그·에이전트 빌더 종료 등은 개발자 전용 기술 이슈라 buzz 낮게 판단해 제외. 검증 가능한 대중성 높은 신규 항목 없어 기존 5건 그대로 유지, 날짜만 갱신
 // 2026.12.02 - 챗GPT가 11월30일, 12월1일 이틀 연속 접속 오류를 일으켜 다운디텍터 신고 4000건 넘게 쇄도(Tom's Guide·GV Wire, 2026.11.30~12.01) 오늘자 신규 이슈 확인, '오늘의 이슈'로 복귀 (CLAUDE.md 규칙). buzz 가장 낮던 '11월18일 응답오류' 항목을 최신 장애로 교체
 // 2026.12.03 - 챗GPT로 진단서 41장을 위조해 병가를 쓴 사회복무요원이 징역형(집행유예) 선고받은 사건(뉴닉·OECD AI 인시던트 DB, 선고 2026.11.19), 상시작동 에이전트 '닷츠'의 전세계·유럽 확대, 챗GPT 앱 리디자인과 주간이용자 12억명 공개, 유럽 31개국 광고 확대, Promptfoo 인수(TechCrunch·Bloomberg 등, 2026.12.02) 오늘자 신규 이슈 확인해 5건 전체 교체. 다운디텍터 장애·캘리포니아주 고소·독약조합 소송·유족 33건·오리건주 소송은 여러 날 반복 노출돼 전부 교체
-const generatedAt = "2026.12.03";
+// 2026.12.04 - 공식발표/장애/논란·사건 3카테고리 모두 재검색(한국어·영어 쿼리 및 "챗GPT 체포/신고/사건/논란/소송" 전용 쿼리 포함)했으나 오늘자(12.04) 신규 보도도, 검증 가능한 미반영 최근 이슈도 확인 안 됨('최근 이슈'로 표기 전환). 검증 가능한 신규 항목 없어 기존 5건 그대로 유지, 날짜만 갱신
+const generatedAt = "2026.12.04";
 const items = [{"title": "챗GPT로 진단서 41장 위조해 \"아파서 못 나갔다\"…50일 병가 쓴 사회복무요원, 결국 징역형", "summary": "부산의 한 사회복무요원이 실제로는 병원에 가지 않고 챗GPT로 진단서 41장을 위조해 50일간 근무를 이탈했다가 재판에 넘겨졌어요. 법원은 집행유예를 선고하며 \"AI로 공문서까지 손쉽게 위조되는 시대\"라는 우려를 남겼어요.", "tag": "HOT ISSUE", "buzz": 80, "source": "뉴닉·OECD AI 인시던트 DB (선고 2026.11.19)"}, {"title": "원래 월 100달러였는데…오픈AI, '상시비서' 닷츠 전세계 플러스 요금제에 풀었다", "summary": "이전엔 월 100달러 요금제에서만 쓸 수 있던 상시 작동형 AI 에이전트 '닷츠'가 20달러 플러스 요금제 전체로, 유럽까지 포함해 전세계로 확대됐어요. 비밀번호 관리자 연동으로 로그인까지 대신해주는 기능도 함께 추가됐어요.", "tag": "NEW FEATURE", "buzz": 60, "source": "TechCrunch·Bloomberg (2026.12.02)"}, {"title": "\"주간 이용자 12억명\"…챗GPT 앱, 탭 구조까지 싹 바꿔 재출시했다", "summary": "오픈AI가 챗GPT 모바일 앱을 전면 개편하며 즐겨 쓰는 기능을 탭바에 고정할 수 있게 했어요. 동시에 주간 활성 이용자 12억명, 유료 구독자 1억명 이상이라는 수치를 공개해 몸집을 과시했어요.", "tag": "NEW FEATURE", "buzz": 50, "source": "Bloomberg·TechCrunch (2026.12.02)"}, {"title": "공짜로 썼더니 광고 끼워넣기 시작했다…챗GPT, 유럽 31개국에 광고 확대", "summary": "오픈AI가 무료·Go 요금제 이용자를 대상으로 챗GPT 광고를 유럽 31개국까지 확대했어요. 전문가들은 광고가 답변 속에 자연스럽게 섞여 들어가 이용자 판단을 흐릴 수 있다는 우려를 제기해요.", "tag": "HOT ISSUE", "buzz": 42, "source": "TechRepublic (2026.11)"}, {"title": "오픈AI, AI에이전트 보안 뚫어보는 'Promptfoo' 통째로 인수했다", "summary": "오픈AI가 AI 에이전트의 보안 취약점을 테스트하는 오픈소스 도구 '프롬프트푸'를 인수했다고 밝혔어요. 에이전트가 기업 업무 전반에 깔리는 가운데, 보안 테스트 역량을 통째로 사들였다는 점에서 개발자들의 관심을 끌어요.", "tag": "NEW FEATURE", "buzz": 28, "source": "외신 종합 (2026.11)"}];
 
 let current = 0;
 const stageWrap = document.getElementById('stageWrap');
-document.getElementById('updatedAt').textContent = '생성: ' + generatedAt;
-document.getElementById('dateLabel').textContent = generatedAt + ' 기준 · 웹 검색 트렌드 TOP' + items.length;
+document.getElementById('updatedAt').textContent = '최근 이슈 갱신: ' + generatedAt;
+document.getElementById('dateLabel').textContent = '오늘 새 이슈 없음 · 최근 화제 이슈로 구성 (' + generatedAt + ' 기준)';
 
 function renderStage(){
   const dotsHtml = items.map((_,i)=>`<div class="dot ${i===current?'on':''}" data-i="${i}"></div>`).join('');
